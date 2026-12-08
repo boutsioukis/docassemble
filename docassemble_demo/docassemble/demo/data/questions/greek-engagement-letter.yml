@@ -1,0 +1,119 @@
+# SYNTHETIC EXAMPLE - NOT LEGAL ADVICE.
+# Greek-language interview that assembles a simple lawyer-client
+# engagement and fee agreement (Συμφωνητικό ανάθεσης εντολής) as a DOCX file.
+# Added on the greek-legal branch of a fork; see GREEK_LEGAL_NOTES.md at the
+# repository root. Not tested.
+metadata:
+  title: Συμφωνητικό ανάθεσης εντολής (συνθετικό παράδειγμα)
+  short title: Ανάθεση εντολής
+  continue button label: Συνέχεια
+  back button label: Πίσω
+---
+initial: True
+code: |
+  set_language('el')
+---
+mandatory: True
+question: |
+  Συμφωνητικό ανάθεσης εντολής: συνθετικό παράδειγμα
+subquestion: |
+  Η συνέντευξη αυτή δημιουργεί ένα **υπόδειγμα** συμφωνητικού ανάθεσης
+  εντολής και αμοιβής μεταξύ εντολέα και δικηγόρου.
+
+  **Δεν αποτελεί νομική συμβουλή.** Το κείμενο είναι ενδεικτικό και
+  πρέπει να ελεγχθεί από δικηγόρο πριν από οποιαδήποτε χρήση.
+  Χρησιμοποιήστε μόνο δοκιμαστικά στοιχεία.
+field: intro_seen
+---
+question: |
+  Στοιχεία του εντολέα
+fields:
+  - Ονοματεπώνυμο ή επωνυμία: client_name
+  - Διεύθυνση: client_address
+  - ΑΦΜ: client_afm
+---
+question: |
+  Στοιχεία του δικηγόρου
+fields:
+  - Ονοματεπώνυμο: lawyer_name
+  - Δικηγορικός Σύλλογος: bar_association
+    hint: π.χ. Αθηνών
+  - Αριθμός μητρώου: bar_number
+  - Διεύθυνση γραφείου: lawyer_address
+---
+question: |
+  Αντικείμενο της εντολής και αμοιβή
+fields:
+  - Περιγραφή της υπόθεσης: matter_description
+    datatype: area
+  - Συμφωνημένη αμοιβή σε ευρώ (χωρίς ΦΠΑ): fee_amount
+    datatype: number
+    min: 0
+---
+question: |
+  Τόπος και ημερομηνία υπογραφής
+fields:
+  - Τόπος: sign_place
+  - Ημερομηνία: sign_date
+    datatype: date
+---
+comment: |
+  Greek number format: dot for thousands, comma for decimals, symbol after
+  the amount, e.g. 1500 -> "1.500,00 €". Done here as plain string
+  operations so it does not depend on the server's OS locale.
+code: |
+  fee_text = '{:,.2f}'.format(float(fee_amount)).replace(',', 'X').replace('.', ',').replace('X', '.') + ' €'
+---
+mandatory: True
+question: |
+  Το έγγραφο είναι έτοιμο
+subquestion: |
+  Ελέγξτε το κείμενο. Πρόκειται για συνθετικό παράδειγμα και όχι για
+  νομική συμβουλή.
+attachment:
+  name: Συμφωνητικό ανάθεσης εντολής
+  filename: Symfonitiko_Anathesis_Entolis
+  valid formats:
+    - docx
+  content: |
+    # ΣΥΜΦΩΝΗΤΙΚΟ ΑΝΑΘΕΣΗΣ ΕΝΤΟΛΗΣ ΚΑΙ ΑΜΟΙΒΗΣ
+
+    *Συνθετικό παράδειγμα. Δεν αποτελεί νομική συμβουλή.*
+
+    Στον τόπο ${ sign_place }, σήμερα ${ format_date(sign_date, format='d MMMM y') },
+    μεταξύ:
+
+    1. του/της **${ client_name }**, ${ client_address }, ΑΦΜ ${ client_afm }
+       (εφεξής «ο Εντολέας»), και
+    2. του/της δικηγόρου **${ lawyer_name }**, μέλους του Δικηγορικού
+       Συλλόγου ${ bar_association }, με αριθμό μητρώου ${ bar_number },
+       με γραφείο στη διεύθυνση ${ lawyer_address } (εφεξής «ο Δικηγόρος»),
+
+    συμφωνήθηκαν τα εξής:
+
+    **1. Αντικείμενο.** Ο Εντολέας αναθέτει στον Δικηγόρο τον χειρισμό
+    της ακόλουθης υπόθεσης:
+
+    ${ matter_description }
+
+    **2. Αμοιβή.** Η αμοιβή του Δικηγόρου ορίζεται στο ποσό των
+    ${ fee_text }, πλέον ΦΠΑ όπου οφείλεται. Για όσα δεν ρυθμίζονται
+    στο παρόν εφαρμόζονται οι διατάξεις του Κώδικα Δικηγόρων
+    (ν. 4194/2013).
+
+    **3. Έξοδα.** Τα δικαστικά και λοιπά έξοδα της υπόθεσης δεν
+    περιλαμβάνονται στην αμοιβή και βαρύνουν τον Εντολέα.
+
+    **4. Απόρρητο και προσωπικά δεδομένα.** Ο Δικηγόρος τηρεί το
+    δικηγορικό απόρρητο και επεξεργάζεται τα προσωπικά δεδομένα του
+    Εντολέα μόνο για τον σκοπό της εντολής, σύμφωνα με τον Κανονισμό
+    (ΕΕ) 2016/679.
+
+    Το παρόν συντάχθηκε σε δύο αντίτυπα και κάθε συμβαλλόμενος έλαβε από
+    ένα.
+
+    **ΟΙ ΣΥΜΒΑΛΛΟΜΕΝΟΙ**
+
+    Ο Εντολέας ................................
+
+    Ο Δικηγόρος ................................

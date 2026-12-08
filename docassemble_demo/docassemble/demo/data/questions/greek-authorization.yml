@@ -1,0 +1,109 @@
+# SYNTHETIC EXAMPLE - NOT LEGAL ADVICE.
+# Greek-language interview that assembles a simple private authorisation
+# (Εξουσιοδότηση) as a DOCX file. Added on the greek-legal branch of a fork;
+# see GREEK_LEGAL_NOTES.md at the repository root. Not tested.
+metadata:
+  title: Εξουσιοδότηση (συνθετικό παράδειγμα)
+  short title: Εξουσιοδότηση
+  continue button label: Συνέχεια
+  back button label: Πίσω
+---
+initial: True
+code: |
+  set_language('el')
+---
+mandatory: True
+question: |
+  Εξουσιοδότηση: συνθετικό παράδειγμα
+subquestion: |
+  Η συνέντευξη αυτή δημιουργεί ένα **υπόδειγμα** απλής ιδιωτικής
+  εξουσιοδότησης στα ελληνικά.
+
+  **Δεν αποτελεί νομική συμβουλή.** Το κείμενο είναι ενδεικτικό και
+  πρέπει να ελεγχθεί από δικηγόρο πριν από οποιαδήποτε χρήση.
+  Χρησιμοποιήστε μόνο δοκιμαστικά στοιχεία.
+field: intro_seen
+---
+question: |
+  Στοιχεία του προσώπου που δίνει την εξουσιοδότηση
+fields:
+  - Ονοματεπώνυμο: grantor_name
+  - Πατρώνυμο: grantor_father
+  - Διεύθυνση κατοικίας: grantor_address
+  - Αριθμός δελτίου ταυτότητας: grantor_id
+  - ΑΦΜ: grantor_afm
+    required: False
+---
+question: |
+  Στοιχεία του εξουσιοδοτούμενου προσώπου
+fields:
+  - Ονοματεπώνυμο: agent_name
+  - Πατρώνυμο: agent_father
+  - Διεύθυνση κατοικίας: agent_address
+  - Αριθμός δελτίου ταυτότητας: agent_id
+---
+question: |
+  Αντικείμενο της εξουσιοδότησης
+fields:
+  - Υπηρεσία ή αρχή: authority
+    hint: π.χ. Δ.Ο.Υ., Κτηματολογικό Γραφείο, Γραμματεία Πρωτοδικείου
+  - Πράξεις που επιτρέπονται: acts
+    datatype: area
+    hint: π.χ. να παραλάβει πιστοποιητικό, να καταθέσει αίτηση
+  - Ισχύει έως: valid_until
+    datatype: date
+    required: False
+---
+question: |
+  Τόπος και ημερομηνία υπογραφής
+fields:
+  - Τόπος: sign_place
+  - Ημερομηνία: sign_date
+    datatype: date
+---
+mandatory: True
+question: |
+  Το έγγραφο είναι έτοιμο
+subquestion: |
+  Ελέγξτε το κείμενο. Πρόκειται για συνθετικό παράδειγμα και όχι για
+  νομική συμβουλή.
+attachment:
+  name: Εξουσιοδότηση
+  filename: Exousiodotisi
+  valid formats:
+    - docx
+  content: |
+    # ΕΞΟΥΣΙΟΔΟΤΗΣΗ
+
+    *Συνθετικό παράδειγμα. Δεν αποτελεί νομική συμβουλή.*
+
+    Ο/Η κάτωθι υπογεγραμμένος/η **${ grantor_name }**, του ${ grantor_father },
+    κάτοικος ${ grantor_address }, με αριθμό δελτίου ταυτότητας ${ grantor_id },
+    % if grantor_afm:
+    με ΑΦΜ ${ grantor_afm },
+    % endif
+
+    **εξουσιοδοτώ**
+
+    τον/την **${ agent_name }**, του ${ agent_father }, κάτοικο
+    ${ agent_address }, με αριθμό δελτίου ταυτότητας ${ agent_id },
+
+    να ενεργήσει για λογαριασμό μου ενώπιον της υπηρεσίας
+    ${ authority } τις εξής πράξεις:
+
+    ${ acts }
+
+    % if valid_until:
+    Η παρούσα εξουσιοδότηση ισχύει έως ${ format_date(valid_until, format='d MMMM y') }.
+    % endif
+
+    ${ sign_place }, ${ format_date(sign_date, format='d MMMM y') }
+
+    Ο/Η εξουσιοδοτών/ούσα
+
+    ................................
+
+    (υπογραφή)
+
+    *Σημείωση: ανάλογα με την υπηρεσία, μπορεί να απαιτείται βεβαίωση
+    του γνησίου της υπογραφής.*
